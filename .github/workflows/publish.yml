@@ -28,7 +28,7 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         
-        - name: Install R-Forge package
+      - name: Install R-Forge package
         shell: bash
         run: |
           Rscript -e 'install.packages("splits", repos = c("https://R-Forge.R-project.org", "https://cloud.r-project.org"))'
