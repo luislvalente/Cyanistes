@@ -7,3 +7,4 @@
 _book
 ancestral_cache
 installation_files
+**/*.quarto_ipynb
