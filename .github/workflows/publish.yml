@@ -27,6 +27,10 @@ jobs:
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        
+      - name: Install R-Forge package
+      run: |
+      Rscript -e 'install.packages('splits', repos='http://R-Forge.R-project.org')'
 
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
