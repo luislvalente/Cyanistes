@@ -435,18 +435,87 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Now we can fit the GMYC model to the data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cyanistes_gmyc <span class="ot">&lt;-</span> <span class="fu">gmyc</span>(cyanistes_ingroup)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>node     T   loglik
+2 -3.054735 253.8633 
+3 -2.858079 257.5709 
+4 -1.705553 258.3639 
+5 -1.36359 259.7525 
+6 -1.226041 259.453 
+7 -0.5921938 261.8527 
+8 -0.4364895 262.2594 
+9 -0.30182 262.4339 
+10 -0.2301488 261.976 
+11 -0.2187287 260.9683 
+12 -0.2110957 260.3708 
+13 -0.1938099 260.2676 
+14 -0.1658663 260.2836 
+15 -0.1570633 260.127 
+16 -0.1508577 259.7919 
+17 -0.1456742 259.9756 
+18 -0.1165473 259.9512 
+19 -0.1134161 260.1034 
+20 -0.1108689 259.8885 
+21 -0.1091246 259.8114 
+22 -0.10207 259.7593 
+23 -0.09898256 259.6762 
+24 -0.09357705 259.7576 
+25 -0.09256886 259.7439 
+26 -0.09163917 259.4707 
+27 -0.08406925 258.9857 
+28 -0.06437799 259.16 
+29 -0.05852953 258.9786 
+30 -0.05848427 259.0985 
+31 -0.05750687 259.1188 
+32 -0.05750675 258.846 
+33 -0.05568417 258.7263 
+34 -0.05456928 258.632 
+35 -0.05203771 258.4113 
+36 -0.05035611 258.0357 
+37 -0.0496825 257.7663 
+38 -0.04946169 257.4121 
+39 -0.04656905 256.9735 
+40 -0.04340978 256.7883 
+41 -0.0386903 256.4312 
+42 -0.03625309 256.1025 
+43 -0.03576272 255.8388 
+44 -0.03435006 255.469 
+45 -0.03288164 255.1468 
+46 -0.03119548 255.1206 
+47 -0.02741221 254.7094 
+48 -0.02600939 254.6642 
+49 -0.02466427 254.9638 
+50 -0.02167089 254.8174 
+51 -0.02144366 254.7787 
+52 -0.01797493 254.7387 
+53 -0.01788701 254.8335 
+54 -0.01713745 254.8916 
+55 -0.01707471 254.9507 
+56 -0.01651643 254.9721 
+57 -0.0159555 254.9876 
+58 -0.01571265 255.001 
+59 -0.01571098 254.9958 
+60 -0.01569259 254.9593 
+61 -0.01551661 254.8964 
+62 -0.01505952 254.8223 
+63 -0.01162307 254.761 
+64 -0.01155445 254.9141 
+
+Sat Dec 19 12:13:21 2026
+finish.</code></pre>
+</div>
 </div>
 <p>Let’s look at the output from running the model. How many clusters are identified? What do these clusters mean?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(cyanistes_gmyc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(cyanistes_gmyc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>View which tips in the tree are assigned to each cluster</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spec.list</span>(cyanistes_gmyc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spec.list</span>(cyanistes_gmyc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Visualize the results of the GMYC model (Hit return to view the different plots). <strong>May require some adjusting on your screen.</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cyanistes_gmyc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cyanistes_gmyc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
