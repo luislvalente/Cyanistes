@@ -30,7 +30,7 @@ cyanistes_ingroup<-drop.tip(cyanistes,c("Parus_major_major_KP759174.1",
 
 Now we can fit the GMYC model to the data.
 
-```{r}
+```{r, results="hide"}
 cyanistes_gmyc <- gmyc(cyanistes_ingroup)
 ```
 
@@ -48,7 +48,7 @@ spec.list(cyanistes_gmyc)
 
 Visualize the results of the GMYC model (Hit return to view the different plots). **May require some adjusting on your screen.**
 
-```{r, eval=T}
+```{r, eval=F}
 plot(cyanistes_gmyc)
 ```
 
