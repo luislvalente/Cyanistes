@@ -48,7 +48,7 @@ spec.list(cyanistes_gmyc)
 
 Visualize the results of the GMYC model (Hit return to view the different plots). **May require some adjusting on your screen.**
 
-```{r, eval=F}
+```{r, eval=T}
 plot(cyanistes_gmyc)
 ```
 
