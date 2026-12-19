@@ -1916,28 +1916,6 @@
       "Maintainer": "Uwe Ligges <ligges@statistik.tu-dortmund.de>",
       "Repository": "CRAN"
     },
-    "splits": {
-      "Package": "splits",
-      "Version": "1.0-20",
-      "Source": "Repository",
-      "Date": "2021-07-16",
-      "Title": "SPecies' LImits by Threshold Statistics",
-      "Author": "Thomas Ezard, Tomochika Fujisawa and Tim Barraclough",
-      "Maintainer": "Thomas Ezard <T.Ezard@soton.ac.uk>",
-      "Depends": [
-        "R (>= 3.0.0)",
-        "ape",
-        "MASS",
-        "paran"
-      ],
-      "Description": "\"splits\" contains tools for delimiting species and automated taxonomy at multiple levels of biological organization (eg. DNA barcoding, morphometrics), both top-down (merging phylogenetic and phylogeographic methods) and bottom-up (single samples into >1 groups).",
-      "License": "GPL (>= 2)",
-      "Repository": "CRAN",
-      "Repository/R-Forge/Project": "splits",
-      "Repository/R-Forge/Revision": "56",
-      "Repository/R-Forge/DateTimeStamp": "2021-07-16 05:27:47",
-      "NeedsCompilation": "no"
-    },
     "tinytex": {
       "Package": "tinytex",
       "Version": "0.62",
