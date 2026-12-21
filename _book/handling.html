@@ -375,6 +375,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Species delimitation</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bgmyc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">bGMYC species delimitation</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -387,8 +393,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#phylogeny-handling-and-visualisation-in-r-and-peartree" id="toc-phylogeny-handling-and-visualisation-in-r-and-peartree" class="nav-link active" data-scroll-target="#phylogeny-handling-and-visualisation-in-r-and-peartree"><span class="header-section-number">6.1</span> Phylogeny handling and visualisation in R and PearTree</a>
   <ul class="collapse">
-  <li><a href="#visualising-and-decorating-phylogenetic-tree-in-peartree" id="toc-visualising-and-decorating-phylogenetic-tree-in-peartree" class="nav-link" data-scroll-target="#visualising-and-decorating-phylogenetic-tree-in-peartree"><span class="header-section-number">6.1.1</span> Visualising and decorating phylogenetic tree in PearTree</a></li>
-  <li><a href="#visualising-and-manipulating-phylogenetic-tree-in-r" id="toc-visualising-and-manipulating-phylogenetic-tree-in-r" class="nav-link" data-scroll-target="#visualising-and-manipulating-phylogenetic-tree-in-r"><span class="header-section-number">6.1.2</span> Visualising and manipulating phylogenetic tree in R</a></li>
+  <li><a href="#visualising-and-decorating-a-phylogenetic-tree-in-peartree" id="toc-visualising-and-decorating-a-phylogenetic-tree-in-peartree" class="nav-link" data-scroll-target="#visualising-and-decorating-a-phylogenetic-tree-in-peartree"><span class="header-section-number">6.1.1</span> Visualising and decorating a phylogenetic tree in PearTree</a></li>
+  <li><a href="#visualising-and-manipulating-a-phylogenetic-tree-in-r" id="toc-visualising-and-manipulating-a-phylogenetic-tree-in-r" class="nav-link" data-scroll-target="#visualising-and-manipulating-a-phylogenetic-tree-in-r"><span class="header-section-number">6.1.2</span> Visualising and manipulating a phylogenetic tree in R</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -425,8 +431,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="phylogeny-handling-and-visualisation-in-r-and-peartree" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="phylogeny-handling-and-visualisation-in-r-and-peartree"><span class="header-section-number">6.1</span> Phylogeny handling and visualisation in R and PearTree</h2>
 <p><img src="images/PearTree.png" class="img-fluid"></p>
-<section id="visualising-and-decorating-phylogenetic-tree-in-peartree" class="level3" data-number="6.1.1">
-<h3 data-number="6.1.1" class="anchored" data-anchor-id="visualising-and-decorating-phylogenetic-tree-in-peartree"><span class="header-section-number">6.1.1</span> Visualising and decorating phylogenetic tree in PearTree</h3>
+<section id="visualising-and-decorating-a-phylogenetic-tree-in-peartree" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="visualising-and-decorating-a-phylogenetic-tree-in-peartree"><span class="header-section-number">6.1.1</span> Visualising and decorating a phylogenetic tree in PearTree</h3>
 <p>Open your maximum credibility tree (Cyanistes.tre) in PearTree.</p>
 <p><strong>Relevant to know: this is the maximum clade credibility Beast tree, which is rooted, dated, ultrametic, and contains lots of annotations based on the thousands of trees from the posterior distribution. For this reason, a few options are disabled in PearTree, for instance selecting branches and re-rooting are not allowed. If you want to re-root, I suggest trying to open individual trees from the posterior distribution (from the file Cyanistes.trees not Cyanistes.tre) - these allow re-rooting. But for the practical lets focus on the maximum clade credibility tree.</strong></p>
 <p><strong>There are other types of software for tree visualisation available, each has its pros and cons, e.g.&nbsp;iTOL or phylo.io. We will use PearTree because it is from the developer of Beast.</strong></p>
@@ -438,8 +444,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Check out the <a href="https://peartree.live/manual/">PearTree Manual</a> for ideas on what you can do.</p>
 <p>Play around with PearTree - this will be useful for tomorrow’s practical and for the proposal assignment when you have to present and annotate your own tree :)</p>
 </section>
-<section id="visualising-and-manipulating-phylogenetic-tree-in-r" class="level3" data-number="6.1.2">
-<h3 data-number="6.1.2" class="anchored" data-anchor-id="visualising-and-manipulating-phylogenetic-tree-in-r"><span class="header-section-number">6.1.2</span> Visualising and manipulating phylogenetic tree in R</h3>
+<section id="visualising-and-manipulating-a-phylogenetic-tree-in-r" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="visualising-and-manipulating-a-phylogenetic-tree-in-r"><span class="header-section-number">6.1.2</span> Visualising and manipulating a phylogenetic tree in R</h3>
 <p>Open R to load your tree</p>
 <p>Now let’s explore some of the functions of R applied to phylogenies.</p>
 <p><strong>Welcome to R</strong></p>
