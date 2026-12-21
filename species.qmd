@@ -51,6 +51,7 @@ Visualize the results of the GMYC model (Hit return to view the different plots)
 ```{r, eval=F}
 plot(cyanistes_gmyc)
 ```
+Below are questions for you to discuss with your colleagues. There are not correct answers, as these depend on interpretation. To facilitate answering these questions, use the GMYC output alongside your tree image coloured with the ancestral area reconstruction.
 
 -   How many "species" does the model identify?
 

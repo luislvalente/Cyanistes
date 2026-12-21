@@ -60,10 +60,12 @@ Using the code below, **plot the tree with the ancestral areas reconstructed**. 
 ```{r, eval=F}
 par(oma=c(0,0,0,0))
 cols<-setNames(palette()[1:length(unique(islands))],sort(unique(islands)))
-plot(cyanistes_simmap[[1]],cols,fsize=0.8)
+plot(cyanistes_simmap[[1]],cols,fsize=0.3)
 add.simmap.legend(colors=cols,prompt=FALSE,x=0.9*par()$usr[1],
-                  y=25,fsize=0.8)
+                  y=25,fsize=0.4)
 ```
+
+You may have to adjust `fsize` to fit the image window.
 
 Optionally, you can also add pie charts for the reconstructed areas at tips and nodes. The pie charts on the nodes indicate the uncertainty in the biogeographical reconstruction. (the code below only works if you already plotted the tree using the code above).
 
@@ -75,6 +77,12 @@ tiplabels(pie=to.matrix(islands,sort(unique(islands))),piecol=cols,cex=0.1)
 
 -   Based on this tree, can you infer how many colonisation events of the Canary Islands there have been?
 
--   Combining with Figtree to check for the node ages, can you estimate *when* these colonisations took place?
+-   Combining with PearTree to check for the node ages, can you estimate *when* these colonisations took place?
 
 -   Do you see any evidence for back-colonisation in the cytochrome-B data? (this would be a species or clade of mainland individuals, nested within an island clade).
+
+### Bonus part: using PearTree to colour areas of the tips
+
+If you want, you can colour branches and tips according to their distribution using PearTree. Open the tree file in PearTree and load the distribution file (Cyanistes_distribution.csv) using the "Import annotations" button. Then use the options on the left panel to for example colour Node shapes or Tips according to the distribution. Don't forget to add a legend (Legend option in the left panel.).
+
+*Important*: the Cyanistes_distribution.csv file includes the information on the **current geographical** distribution of species. It does not contain the information on the ancestral state reconstruction we did in R. It is also possible to use PearTree to colour branches according to an ancestral distribution reconstruction, but this requires some extra steps, therefore we don't include this in the practical.

@@ -3,21 +3,36 @@ title: "Visualise and handle trees"
 author: Luís Valente
 ---
 
-## Phylogeny handling and visualisation in R and Figtree
+## Phylogeny handling and visualisation in R and PearTree
 
-![](images/FigTree-AR_8-01.png)
+![](images/PearTree.png)
 
-### Open your maximum credibility tree in Figtree.
+### Visualising and decorating a phylogenetic tree in PearTree
 
-Here you can visualize the tree topology, the posterior probability of different nodes (support values) and the node ages. Explore the different visualisation options in the drop-down menus by trying out different settings.
+Open your maximum credibility tree (Cyanistes.tre) in PearTree.
+
+**Relevant to know: this is the maximum clade credibility Beast tree, which is rooted, dated, ultrametic, and contains lots of annotations based on the thousands of trees from the posterior distribution. For this reason, a few options are disabled in PearTree, for instance selecting branches and re-rooting are not allowed. If you want to re-root, I suggest trying to open individual trees from the posterior distribution (from the file Cyanistes.trees not Cyanistes.tre) - these allow re-rooting. But for the practical lets focus on the maximum clade credibility tree.**
+
+**There are other types of software for tree visualisation available, each has its pros and cons, e.g. iTOL or phylo.io. We will use PearTree because it is from the developer of Beast.**
+
+In PearTree you can visualize the tree topology, the posterior probability of different nodes (support values) and the node ages. Explore the different visualisation options in the top and side menus by trying out different settings.
 
 A useful option is to select "Node labels" (left panel) and select display "Node ages" to see the ages of the nodes.
 
 Or select display "posterior" to see the posterior distribution support values.
 
-Play around with Figtree - this will be useful for tomorrow's practical :)
+You can visualise the 95% posterior distribution for the age of the nodes by turning on "Node bars". 
 
-### Open R to load your tree
+Example of others things you can do: colour clades and tips; zoom in and out; modify scale axis (timeline); visualize individual clades by double-clicking on nodes; deleting tips; collapse clades.
+
+Check out the [PearTree Manual](https://peartree.live/manual/) for ideas on what you can do.
+
+Play around with PearTree - this will be useful for tomorrow's practical and for the proposal assignment when you have to present and annotate your own tree :)
+
+
+### Visualising and manipulating a phylogenetic tree in R
+
+Open R to load your tree
 
 Now let's explore some of the functions of R applied to phylogenies.
 

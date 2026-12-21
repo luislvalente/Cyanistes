@@ -15,13 +15,24 @@ BEAUti is located in the BEAST software folder. Import the nexus file into softw
 
 Select the following options in BEAUti:
 
-a\. [Site Model Tab]{.underline}: We're going to use the HKY+I+G model (normally you would first find the best model using a software like jModeltest). Select Estimate substitution rate; set 4 Gamma rate categories; Estimate Shape (Leave at default 1.0); Proportion of Invariant sites: 0.1; Estimate Proportion Invariant; HKY model; Estimate Kappa.
+a\. [Partitions Tab]{.underline}: No need to change anything here - this is for when you have multiple genes or partition of the genome (e.g., parts of the genome that evolve at different molecular rates). In this case, we only have 1 gene and we are going to assume a single partition.
 
-b\. [Clock Model Tab]{.underline}: Select Strict Clock; Clock.rate: 0.01035 (This is equivalent to 2.07% pairwise divergence following Weir & Schluter *Mol Ecol*. 2008. 2.07/2/100=0.01035 per lineage rate)
+b\. [Tip Dates Tab]{.underline}: No need to change anything here - this is for situations such as working with sequences of viruses, when the dates of collection are known (e.g., virus collected from blood samples at different dates). In our case, the time that the bird was collected is not informative for phylogenetic tree reconstruction.
 
-c\. [Priors Tab]{.underline}: Set Birth Death Model as tree prior. Leave other prior options with the default values.
+c\. [Site Model Tab]{.underline}: These settings are explained in the introduction presentation of the practical - in short, these are model parameters for the model of molecular evolution. You can click on the (?) symbols to find out more (but this is quite technical and advanced, not need for the practical!). We're going to use the HKY+I+G model (normally you would first find the best model using a software like jModeltest). "HKY" stands for Hasegawa–Kishino–Yano model; "I" stands for proportion of sites that are assumed to be invariable; "G" stands for Gamma distribution, which controls variation in evolutionary rates.   
 
-d\. [MCMC tab:]{.underline} Set chain length: 5000000 (i.e. 5 million. If it's too slow on your computer, you could reduce this to 1 million - the longer you run the MCMC for the most likely it is to converge); Tracelog file name: Cyanistes.log; Tree log file: "Cyanistes.trees"
+- Select Subst Model HKY. 
+- Select tick estimate substitution rate
+- Gamma Category count to 4
+- Select tick estimate shape (Leave starting value at default 1.0)
+- Select tick estimate proportion of invariant sites; set it to 0.1;
+- HKY model; tick estimate Kappa. Leave Kappa starting value at default.
+
+d\. [Clock Model Tab]{.underline}: This sets the rate of evolutionary change according to the molecular clock. We will use a strict clock (but for more advanced analyses, a relaxed clock is recommended). Select Strict Clock; Clock.rate: 0.01035. This is equivalent to 2.07% pairwise divergence measured for the cytochrome-B gene in birds following Weir & Schluter *Mol Ecol*. 2008 (pdf of article on Brightspace folder) (2.07%/2 branches /100 = 0.01035 per lineage rate).
+
+e\. [Priors Tab]{.underline}: Set Birth Death Model as tree prior, this is specifies how we model the branching processes of the phylogenetic tree through time. Birth-death model allows for branching (speciation) and extinction (loss of branches). Leave other prior options with the default values.
+
+f\. [MCMC tab:]{.underline} This sets the parameters of the MCMC Bayesian chain, an algorithm that samples parameters based on the settings you provided earlier and estimates the posterior distribution of parameters. Set chain length: 5000000 (i.e. 5 million. If this is too slow on your computer, you could reduce this to 1 million - the longer you run the MCMC for the most likely it is to converge); Tracelog file name: Cyanistes.log; Tree log file: "Cyanistes.trees"
 
 ### Save the XML file.
 
@@ -29,13 +40,13 @@ In File: Save as file "Cyanistes.xml"
 
 ### Run XML file in BEAST.
 
-Open BEAST 2 and load "Cyanistes.xml" file that was created in BEAUti 2. This will run the MCMC chain -- [this will take several minutes.]{.underline}
+Open BEAST 2 and load "Cyanistes.xml" file that was created in BEAUti 2. This will run the MCMC chain. You can leave the default options, but if it's too slow you could try different settings. -- [either way, running the MCMC chain will take several minutes.]{.underline}
 
 Note: Normally you should run multiple independent chains and combine the results from several runs using software "LogCombiner", but for practical purposes we will run a single chain.
 
 ### Check for convergence of MCMC run.
 
-Once the BEAST run is completed load the Beast output 'Cyanistes.log' file to software Tracer. Here you can check whether the diagnostics of the MCMC run are good - if ESS values are low (flagged in red), this means your run did not converge; and the under the "Tracer" tab, the plot should look like a "caterpillar", without abrupt changes. For the purposes of the practical, you can proceed even if the run diagnostics are not great (would have to run a longer chain).
+Once the BEAST run is completed, load the Beast output 'Cyanistes.log' file to software Tracer. Here you can check whether the diagnostics of the MCMC run are good - if ESS values are low (flagged in red), this means your run did not converge; and the under the "Tracer" tab, the plot should look like a "caterpillar", without abrupt changes. For the purposes of the practical, you can proceed even if the run diagnostics are not great (would have to run a longer chain or tweak parameters to make sure convergence was successful).
 
 ### Generate maximum clade credibility tree.
 
@@ -45,7 +56,7 @@ Select:
 
 a\. Target tree type: 'Maximum clade credibility';
 
-b\. Burn-in percentage: 20%
+b\. Burn-in percentage: 20% (This removes the first 20% of the trees. The posterior distribution will be based on 80% of the trees)
 
 c\. Node heights: 'Mean heights"
 

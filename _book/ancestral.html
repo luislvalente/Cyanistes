@@ -385,7 +385,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#reconstruct-ancestral-areas" id="toc-reconstruct-ancestral-areas" class="nav-link active" data-scroll-target="#reconstruct-ancestral-areas"><span class="header-section-number">7.1</span> Reconstruct ancestral areas</a></li>
+  <li><a href="#reconstruct-ancestral-areas" id="toc-reconstruct-ancestral-areas" class="nav-link active" data-scroll-target="#reconstruct-ancestral-areas"><span class="header-section-number">7.1</span> Reconstruct ancestral areas</a>
+  <ul class="collapse">
+  <li><a href="#bonus-part-using-peartree-to-colour-areas-of-the-tips" id="toc-bonus-part-using-peartree-to-colour-areas-of-the-tips" class="nav-link" data-scroll-target="#bonus-part-using-peartree-to-colour-areas-of-the-tips"><span class="header-section-number">7.1.1</span> Bonus part: using PearTree to colour areas of the tips</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -487,10 +490,11 @@ pi =
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">oma=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>))</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cols<span class="ot">&lt;-</span><span class="fu">setNames</span>(<span class="fu">palette</span>()[<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(<span class="fu">unique</span>(islands))],<span class="fu">sort</span>(<span class="fu">unique</span>(islands)))</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cyanistes_simmap[[<span class="dv">1</span>]],cols,<span class="at">fsize=</span><span class="fl">0.8</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cyanistes_simmap[[<span class="dv">1</span>]],cols,<span class="at">fsize=</span><span class="fl">0.3</span>)</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">add.simmap.legend</span>(<span class="at">colors=</span>cols,<span class="at">prompt=</span><span class="cn">FALSE</span>,<span class="at">x=</span><span class="fl">0.9</span><span class="sc">*</span><span class="fu">par</span>()<span class="sc">$</span>usr[<span class="dv">1</span>],</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">y=</span><span class="dv">25</span>,<span class="at">fsize=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">y=</span><span class="dv">25</span>,<span class="at">fsize=</span><span class="fl">0.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>You may have to adjust <code>fsize</code> to fit the image window.</p>
 <p>Optionally, you can also add pie charts for the reconstructed areas at tips and nodes. The pie charts on the nodes indicate the uncertainty in the biogeographical reconstruction. (the code below only works if you already plotted the tree using the code above).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nodelabels</span>(<span class="at">pie=</span>pd<span class="sc">$</span>ace,<span class="at">piecol=</span>cols,<span class="at">cex=</span><span class="fl">0.3</span>)</span>
@@ -499,11 +503,16 @@ pi =
 </div>
 <ul>
 <li><p>Based on this tree, can you infer how many colonisation events of the Canary Islands there have been?</p></li>
-<li><p>Combining with Figtree to check for the node ages, can you estimate <em>when</em> these colonisations took place?</p></li>
+<li><p>Combining with PearTree to check for the node ages, can you estimate <em>when</em> these colonisations took place?</p></li>
 <li><p>Do you see any evidence for back-colonisation in the cytochrome-B data? (this would be a species or clade of mainland individuals, nested within an island clade).</p></li>
 </ul>
+<section id="bonus-part-using-peartree-to-colour-areas-of-the-tips" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="bonus-part-using-peartree-to-colour-areas-of-the-tips"><span class="header-section-number">7.1.1</span> Bonus part: using PearTree to colour areas of the tips</h3>
+<p>If you want, you can colour branches and tips according to their distribution using PearTree. Open the tree file in PearTree and load the distribution file (Cyanistes_distribution.csv) using the “Import annotations” button. Then use the options on the left panel to for example colour Node shapes or Tips according to the distribution. Don’t forget to add a legend (Legend option in the left panel.).</p>
+<p><em>Important</em>: the Cyanistes_distribution.csv file includes the information on the <strong>current geographical</strong> distribution of species. It does not contain the information on the ancestral state reconstruction we did in R. It is also possible to use PearTree to colour branches according to an ancestral distribution reconstruction, but this requires some extra steps, therefore we don’t include this in the practical.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

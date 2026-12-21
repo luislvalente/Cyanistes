@@ -9,14 +9,13 @@ author: Luís Valente
 
 -   [Rstudio](https://posit.co/download/rstudio-desktop/)
 
--   [Figtree](https://github.com/rambaut/figtree/releases)
-
 -   [Geneious](https://manage.geneious.com/free-trial) **Free trial lasts for 30 days**
 
 -   [Beast 2](https://www.beast2.org) (Includes Beast, Beauti, TreeAnnotator)
 
 -   [Tracer](https://github.com/beast-dev/tracer/releases/tag/v1.7.2 )
 
+-   [PearTree](https://peartree.live/) This is the phylogenetic tree viewer software. You can either use it directly on your internet browser, or download it as a [Desktop app](https://github.com/artic-network/peartree/releases)  (you can decide)
 
 
 ## Install required R packages
