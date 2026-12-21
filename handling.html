@@ -385,10 +385,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#phylogeny-handling-and-visualisation-in-r-and-figtree" id="toc-phylogeny-handling-and-visualisation-in-r-and-figtree" class="nav-link active" data-scroll-target="#phylogeny-handling-and-visualisation-in-r-and-figtree"><span class="header-section-number">6.1</span> Phylogeny handling and visualisation in R and Figtree</a>
+  <li><a href="#phylogeny-handling-and-visualisation-in-r-and-peartree" id="toc-phylogeny-handling-and-visualisation-in-r-and-peartree" class="nav-link active" data-scroll-target="#phylogeny-handling-and-visualisation-in-r-and-peartree"><span class="header-section-number">6.1</span> Phylogeny handling and visualisation in R and PearTree</a>
   <ul class="collapse">
-  <li><a href="#open-your-maximum-credibility-tree-in-figtree." id="toc-open-your-maximum-credibility-tree-in-figtree." class="nav-link" data-scroll-target="#open-your-maximum-credibility-tree-in-figtree."><span class="header-section-number">6.1.1</span> Open your maximum credibility tree in Figtree.</a></li>
-  <li><a href="#open-r-to-load-your-tree" id="toc-open-r-to-load-your-tree" class="nav-link" data-scroll-target="#open-r-to-load-your-tree"><span class="header-section-number">6.1.2</span> Open R to load your tree</a></li>
+  <li><a href="#visualising-and-decorating-a-phylogenetic-tree-in-peartree" id="toc-visualising-and-decorating-a-phylogenetic-tree-in-peartree" class="nav-link" data-scroll-target="#visualising-and-decorating-a-phylogenetic-tree-in-peartree"><span class="header-section-number">6.1.1</span> Visualising and decorating a phylogenetic tree in PearTree</a></li>
+  <li><a href="#visualising-and-manipulating-a-phylogenetic-tree-in-r" id="toc-visualising-and-manipulating-a-phylogenetic-tree-in-r" class="nav-link" data-scroll-target="#visualising-and-manipulating-a-phylogenetic-tree-in-r"><span class="header-section-number">6.1.2</span> Visualising and manipulating a phylogenetic tree in R</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -422,18 +422,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="phylogeny-handling-and-visualisation-in-r-and-figtree" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="phylogeny-handling-and-visualisation-in-r-and-figtree"><span class="header-section-number">6.1</span> Phylogeny handling and visualisation in R and Figtree</h2>
-<p><img src="images/FigTree-AR_8-01.png" class="img-fluid"></p>
-<section id="open-your-maximum-credibility-tree-in-figtree." class="level3" data-number="6.1.1">
-<h3 data-number="6.1.1" class="anchored" data-anchor-id="open-your-maximum-credibility-tree-in-figtree."><span class="header-section-number">6.1.1</span> Open your maximum credibility tree in Figtree.</h3>
-<p>Here you can visualize the tree topology, the posterior probability of different nodes (support values) and the node ages. Explore the different visualisation options in the drop-down menus by trying out different settings.</p>
+<section id="phylogeny-handling-and-visualisation-in-r-and-peartree" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="phylogeny-handling-and-visualisation-in-r-and-peartree"><span class="header-section-number">6.1</span> Phylogeny handling and visualisation in R and PearTree</h2>
+<p><img src="images/PearTree.png" class="img-fluid"></p>
+<section id="visualising-and-decorating-a-phylogenetic-tree-in-peartree" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="visualising-and-decorating-a-phylogenetic-tree-in-peartree"><span class="header-section-number">6.1.1</span> Visualising and decorating a phylogenetic tree in PearTree</h3>
+<p>Open your maximum credibility tree (Cyanistes.tre) in PearTree.</p>
+<p><strong>Relevant to know: this is the maximum clade credibility Beast tree, which is rooted, dated, ultrametic, and contains lots of annotations based on the thousands of trees from the posterior distribution. For this reason, a few options are disabled in PearTree, for instance selecting branches and re-rooting are not allowed. If you want to re-root, I suggest trying to open individual trees from the posterior distribution (from the file Cyanistes.trees not Cyanistes.tre) - these allow re-rooting. But for the practical lets focus on the maximum clade credibility tree.</strong></p>
+<p><strong>There are other types of software for tree visualisation available, each has its pros and cons, e.g.&nbsp;iTOL or phylo.io. We will use PearTree because it is from the developer of Beast.</strong></p>
+<p>In PearTree you can visualize the tree topology, the posterior probability of different nodes (support values) and the node ages. Explore the different visualisation options in the top and side menus by trying out different settings.</p>
 <p>A useful option is to select “Node labels” (left panel) and select display “Node ages” to see the ages of the nodes.</p>
 <p>Or select display “posterior” to see the posterior distribution support values.</p>
-<p>Play around with Figtree - this will be useful for tomorrow’s practical :)</p>
+<p>You can visualise the 95% posterior distribution for the age of the nodes by turning on “Node bars”.</p>
+<p>Example of others things you can do: colour clades and tips; zoom in and out; modify scale axis (timeline); visualize individual clades by double-clicking on nodes; deleting tips; collapse clades.</p>
+<p>Check out the <a href="https://peartree.live/manual/">PearTree Manual</a> for ideas on what you can do.</p>
+<p>Play around with PearTree - this will be useful for tomorrow’s practical and for the proposal assignment when you have to present and annotate your own tree :)</p>
 </section>
-<section id="open-r-to-load-your-tree" class="level3" data-number="6.1.2">
-<h3 data-number="6.1.2" class="anchored" data-anchor-id="open-r-to-load-your-tree"><span class="header-section-number">6.1.2</span> Open R to load your tree</h3>
+<section id="visualising-and-manipulating-a-phylogenetic-tree-in-r" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="visualising-and-manipulating-a-phylogenetic-tree-in-r"><span class="header-section-number">6.1.2</span> Visualising and manipulating a phylogenetic tree in R</h3>
+<p>Open R to load your tree</p>
 <p>Now let’s explore some of the functions of R applied to phylogenies.</p>
 <p><strong>Welcome to R</strong></p>
 <p>First let’s clear your workspace, in case you have some saved objects there that may interfere with the practical</p>
@@ -458,7 +465,7 @@ Phylogenetic tree with 70 tips and 69 internal nodes.
 Tip labels:
   Cyanistes_caeruleus_KY378741.1, Cyanistes_caeruleus_caeruleus_DQ474042.1, Cyanistes_caeruleus_caeruleus_KP759222.1, Cyanistes_caeruleus_calamensis_JF828080.1, Cyanistes_caeruleus_calamensis_KC202361.1, Cyanistes_caeruleus_calamensis_KP759197.1, ...
 
-Rooted; includes branch lengths.</code></pre>
+Rooted; includes branch length(s).</code></pre>
 </div>
 </div>
 <p>Let’s see what the tip labels are</p>
