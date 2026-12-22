@@ -14,9 +14,7 @@ book:
     - beast.qmd
     - handling.qmd
     - ancestral.qmd
-    - species.qmd
     - bgmyc.qmd
-
 
 format:
   html:

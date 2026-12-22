@@ -1,56 +1,67 @@
 ---
-title: "bGMYC species delimitation"
+title: "Species delimitation"
 author: Luís Valente
 ---
 
-```{r, echo=F}
+In this tutorial, we will use the R package `delimtools` to perform a molecular species delimitation for Afrocanarian blue tits based on the cytochrome-B gene. 
+
+## Species delimitation using the bGMYC model
+
+How many species of blue tits are there? We will use a model to delimit species based on the divergence between clades in the phylogeny. The *bGMYC model* (Bayesian Generalized Mixed Yule Coalescent) is a phylogenetic species-delimitation method used to identify independently evolving lineages from a molecular phylogeny. It is a Bayesian extension of the GMYC (Fujisawa & Barraclough 2013, *Systematic Biology*) model and is particularly useful for single-marker datasets, such as mitochondrial DNA barcodes. 
+
+The bGMYC model identifies putative species boundaries from molecular phylogenies by distinguishing between branching patterns within species (coalescent process) and between species (Yule speciation process). It uses Bayesian inference to estimate the transition between these two processes and calculate posterior probabilities of species assignments. Unlike GMYC, which provides a single delimitation, bGMYC accounts for uncertainty in species boundaries by estimating the probability that pairs of individuals belong to the same species
+
+Load the `delimtools` package by [Bittencourt, Collins & Hrbek](https://cdnsciencepub.com/doi/10.1139/gen-2025-0119) (2026), which includes an R implementation of the bGMYC model.
+
+Load the required R packages, including `delimtools`
+```{r warning=FALSE, message=FALSE, result="hide"}
+library(delimtools)
 library(ape)
-cyanistes<-read.nexus('Cyanistes.tre')
+library(ggplot2)
+library(ggtree)
+library(dplyr)
 ```
 
-## Species delimitation using the GMYC model
-
-How many species of blue tits are there? We will use a model to delimit species based on the divergence between clades in the phylogeny. The GMYC model (Fujisawa & Barraclough 2013, *Systematic Biology*), which stands for "Generalized Mixed Yule Coalescent Approach", is a likelihood method for delimiting species by fitting within- and between-species branching models to reconstructed gene trees.
-
-Load the `splits` package ("SPecies' LImits by Threshold Statistics"), which includes an R implementation of the GMYC model.
-
-```{r setup3, warning=FALSE,message=FALSE}
-library(splits) 
-```
-
-In case you haven't done so above, remove the outgroup (delete all *Parus* individuals), by creating a new object without all the tips belonging to the outgroup.
+In case you haven't done so before, load the phylogenetic tree and then remove the outgroup (delete all *Parus* individuals), by creating a new object without all the tips belonging to the outgroup.
 
 ```{r}
+cyanistes<-read.nexus("data/Cyanistes.tre")
+
 cyanistes_ingroup<-drop.tip(cyanistes,c("Parus_major_major_KP759174.1",
-                                         "Parus_major_DQ792786.1", 
-                                         "Parus_major_DQ792787.1",
-                                         "Parus_major_EU167009.1", 
-                                         "Parus_major_KJ456375.1"))
+                                        "Parus_major_DQ792786.1", 
+                                        "Parus_major_DQ792787.1",
+                                        "Parus_major_EU167009.1", 
+                                        "Parus_major_KJ456375.1"))
 ```
 
-Now we can fit the GMYC model to the data.
 
-```{r, results="hide"}
-cyanistes_gmyc <- gmyc(cyanistes_ingroup)
+Fit the bgmyc model included in the `delimtools` package to the phylogenetic tree to identify clusters.
+```{r,  echo=TRUE, results="hide", message=FALSE, warning=FALSE, fig.show="hide"}
+bgmyc_delim <- bgmyc(cyanistes_ingroup)
+bgmyc_df <- bgmyc_tbl(bgmyc_delim)
+print(bgmyc_df)
 ```
 
-Let's look at the output from running the model. How many clusters are identified? What do these clusters mean?
 
-```{r, results="hide"}
-summary(cyanistes_gmyc)
+Plot the results onto the tree
+```{r, warning=FALSE, message=FALSE, result="hide", fig.show="hide"}
+bgmyc_df <- bgmyc_df %>%
+  rename(label = labels) %>%
+  mutate(bgmyc = as.factor(bgmyc))
+
+p <- ggtree(cyanistes_ingroup) %<+% bgmyc_df +
+  geom_tiplab(aes(colour = bgmyc), size = 1.5) +
+  geom_tippoint(aes(colour = bgmyc), size = 0.6) +
+scale_colour_brewer(palette = "Dark2") +
+  xlim_tree(5) +
+  coord_cartesian(clip = "off") +
+  theme(
+    plot.margin = margin(5, 25, 5, 5, unit = "mm"),
+    legend.position = "none"
+  )
+p
 ```
 
-View which tips in the tree are assigned to each cluster
-
-```{r, results="hide"}
-spec.list(cyanistes_gmyc)
-```
-
-Visualize the results of the GMYC model (Hit return to view the different plots). **May require some adjusting on your screen.**
-
-```{r, eval=F}
-plot(cyanistes_gmyc)
-```
 Below are questions for you to discuss with your colleagues. There are no strictly correct answers, as these depend on interpretation. To facilitate answering these questions, use the GMYC output alongside your tree image coloured with the ancestral area reconstruction.
 
 -   How many "species" does the model identify?
