@@ -3,7 +3,7 @@ title: "Species delimitation"
 author: Luís Valente
 ---
 
-In this tutorial, we will use the R package `delimtools` to perform a molecular species delimitation for Afrocanarian blue tits based on the cytochrome-B gene. 
+In this tutorial, we will use the R package `delimtools` to perform molecular species delimitation for Afrocanarian blue tits based on the cytochrome-B gene. 
 
 ## Species delimitation using the bGMYC model
 
