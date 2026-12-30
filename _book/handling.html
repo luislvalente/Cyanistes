@@ -428,8 +428,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="visualising-and-decorating-a-phylogenetic-tree-in-peartree" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="visualising-and-decorating-a-phylogenetic-tree-in-peartree"><span class="header-section-number">6.1.1</span> Visualising and decorating a phylogenetic tree in PearTree</h3>
 <p>Open your maximum credibility tree (Cyanistes.tre) in PearTree.</p>
-<p><strong>Relevant to know: this is the maximum clade credibility Beast tree, which is rooted, dated, ultrametic, and contains lots of annotations based on the thousands of trees from the posterior distribution. For this reason, a few options are disabled in PearTree, for instance selecting branches and re-rooting are not allowed. If you want to re-root, I suggest trying to open individual trees from the posterior distribution (from the file Cyanistes.trees not Cyanistes.tre) - these allow re-rooting. But for the practical lets focus on the maximum clade credibility tree.</strong></p>
-<p><strong>There are other types of software for tree visualisation available, each has its pros and cons, e.g.&nbsp;iTOL or phylo.io. We will use PearTree because it is from the developer of Beast.</strong></p>
+<p><strong>Relevant to know:</strong> this is the maximum clade credibility BEAST tree, which is rooted, dated, ultrametic, and contains lots of annotations based on the thousands of trees from the posterior distribution. For this reason, a few options are disabled in PearTree, for instance selecting branches and re-rooting are not allowed. If you want to re-root, I suggest trying to open individual trees from the posterior distribution (from the file Cyanistes.trees not Cyanistes.tre) - these allow re-rooting. But for the practical lets focus on the maximum clade credibility tree.</p>
+<p><em>There are other types of software for tree visualisation available, each has its pros and cons, e.g.&nbsp;<a href="https://itol.embl.de">iTOL</a> or <a href="https://phylo.io/viewer/">phylo.io</a>. We will use PearTree because it is from the developer of BEAST.</em></p>
 <p>In PearTree you can visualize the tree topology, the posterior probability of different nodes (support values) and the node ages. Explore the different visualisation options in the top and side menus by trying out different settings.</p>
 <p>A useful option is to select “Node labels” (left panel) and select display “Node ages” to see the ages of the nodes.</p>
 <p>Or select display “posterior” to see the posterior distribution support values.</p>
@@ -451,9 +451,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Load the maximum clade credibility tree you produced in the Beast analysis. Here you need to change the path to the file to match the location on your computer</p>
+<p>Load the maximum clade credibility tree you produced in the BEAST analysis. Here you need to change the path to the file to match the location on your computer</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cyanistes<span class="ot">&lt;-</span><span class="fu">read.nexus</span>(<span class="st">'Cyanistes.tre'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cyanistes<span class="ot">&lt;-</span><span class="fu">read.nexus</span>(<span class="st">'data/Cyanistes.tre'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Let’s see what the <code>cyanistes</code> object is</p>
 <div class="cell">

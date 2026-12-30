@@ -11,9 +11,9 @@ author: Luís Valente
 
 Open your maximum credibility tree (Cyanistes.tre) in PearTree.
 
-**Relevant to know: this is the maximum clade credibility Beast tree, which is rooted, dated, ultrametic, and contains lots of annotations based on the thousands of trees from the posterior distribution. For this reason, a few options are disabled in PearTree, for instance selecting branches and re-rooting are not allowed. If you want to re-root, I suggest trying to open individual trees from the posterior distribution (from the file Cyanistes.trees not Cyanistes.tre) - these allow re-rooting. But for the practical lets focus on the maximum clade credibility tree.**
+**Relevant to know:** this is the maximum clade credibility BEAST tree, which is rooted, dated, ultrametic, and contains lots of annotations based on the thousands of trees from the posterior distribution. For this reason, a few options are disabled in PearTree, for instance selecting branches and re-rooting are not allowed. If you want to re-root, I suggest trying to open individual trees from the posterior distribution (from the file Cyanistes.trees not Cyanistes.tre) - these allow re-rooting. But for the practical lets focus on the maximum clade credibility tree.
 
-**There are other types of software for tree visualisation available, each has its pros and cons, e.g. iTOL or phylo.io. We will use PearTree because it is from the developer of Beast.**
+*There are other types of software for tree visualisation available, each has its pros and cons, e.g. [iTOL](https://itol.embl.de) or [phylo.io](https://phylo.io/viewer/). We will use PearTree because it is from the developer of BEAST.*
 
 In PearTree you can visualize the tree topology, the posterior probability of different nodes (support values) and the node ages. Explore the different visualisation options in the top and side menus by trying out different settings.
 
@@ -50,10 +50,10 @@ Load the necessary packages to run the practical
 library(ape)
 ```
 
-Load the maximum clade credibility tree you produced in the Beast analysis. Here you need to change the path to the file to match the location on your computer
+Load the maximum clade credibility tree you produced in the BEAST analysis. Here you need to change the path to the file to match the location on your computer
 
 ```{r read}
-cyanistes<-read.nexus('Cyanistes.tre')
+cyanistes<-read.nexus('data/Cyanistes.tre')
 ```
 
 Let's see what the `cyanistes` object is
